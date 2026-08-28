@@ -81,7 +81,7 @@ class LinearIDOL(nn.Module):
 
         # Recons Zt by MSE; note that here Zt is the last time step of p, instead of Zp
         loss_sparse_Bs = 0.
-        M = torch.tril(self.M, diagonal=1) # the instantaneous relations
+        M = torch.tril(self.M, diagonal=-1) # the instantaneous relations
         if enable_w:
             w = self.w
             _w = 1. - self.w
